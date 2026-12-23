@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة تحكم فيودا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14202e;--gold:#c9a96e;--gold-d:#a8864d;--cream:#f3ece0;--card:#fffdf8;--line:#e2d8c6;--mut:#6b5d4d;--ok:#2e7d4f;--bad:#b3261e}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:Tajawal,system-ui,-apple-system,sans-serif;background:var(--cream);color:var(--navy);min-height:100vh;line-height:1.5}
+button,input,select,textarea{font-family:inherit;font-size:16px;color:var(--navy)}
+.hide{display:none !important}
+.brand{font-family:'Cormorant Garamond',serif;font-weight:700;letter-spacing:8px;padding-left:8px;font-size:26px;direction:ltr}
+
+/* login */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(1200px 500px at 50% -10%,#1d3147,var(--navy))}
+.lcard{width:100%;max-width:380px;background:var(--card);border-radius:20px;padding:28px 24px;box-shadow:0 20px 60px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:14px}
+.lcard .brand{text-align:center;font-size:32px}
+.lcard p{margin:0;text-align:center;color:var(--mut);font-size:14px}
+
+label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
+input[type=text],input[type=email],input[type=password],input[type=tel],select,textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--navy);border-radius:12px;background:#fff}
+textarea{min-height:70px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.btn{min-height:48px;padding:0 20px;border:0;border-radius:12px;font-weight:800;cursor:pointer;background:var(--navy);color:#fff}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.line{background:transparent;border:1px solid var(--navy);color:var(--navy)}
+.btn.bad{background:var(--bad)}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.btn[disabled]{opacity:.55;cursor:wait}
+.err{color:var(--bad);font-size:14px;min-height:20px;text-align:center}
+
+/* app */
+header{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header .brand{font-size:22px}
+header small{display:block;font-family:Tajawal;letter-spacing:0;color:var(--mut);font-size:12px;font-weight:500}
+main{max-width:760px;margin:0 auto;padding:16px 16px 110px;display:flex;flex-direction:column;gap:14px}
+.stats{display:flex;gap:10px}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:12px;color:var(--mut)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.chip{flex:0 0 auto;min-height:40px;padding:0 16px;border:1px solid var(--navy);border-radius:999px;background:transparent;font-weight:700;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff}
+.note{background:#efdfb8;border:1px solid var(--gold);border-radius:14px;padding:12px 14px;font-size:14px}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;gap:12px;align-items:stretch}
+.thumb{width:84px;height:84px;flex:0 0 84px;border-radius:12px;background:#e8dfcf;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:11px;text-align:center}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.info .top{display:flex;justify-content:space-between;gap:8px;font-weight:800}
+.info .m{font-size:13px;color:var(--mut)}
+.info .t{font-size:12px;color:var(--mut);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.badge.ok{background:#dcefe3;color:var(--ok)}
+.badge.no{background:#f4d9d6;color:var(--bad)}
+.fab{position:fixed;bottom:18px;inset-inline-start:50%;transform:translateX(50%);z-index:30;min-height:54px;padding:0 26px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:17px}
+
+/* modal */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(10,16,24,.6);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:560px;max-height:94vh;overflow:auto;background:var(--cream);border-radius:22px 22px 0 0;padding:18px 16px 26px;display:flex;flex-direction:column;gap:14px}
+@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:22px}}
+.sheet h2{margin:0;font-size:20px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pick{display:flex;gap:12px;align-items:center}
+.pv{width:110px;height:110px;flex:0 0 110px;border-radius:14px;border:1px dashed var(--navy);background:#e8dfcf;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:12px;color:var(--mut);text-align:center;padding:6px}
+.pv img{width:100%;height:100%;object-fit:cover;display:block}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:700}
+.toggle input{width:24px;height:24px;accent-color:var(--ok)}
+.bar{display:flex;gap:10px}
+.bar .btn{flex:1}
+#toast{position:fixed;top:14px;inset-inline-start:50%;transform:translateX(50%);z-index:90;background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:90vw;text-align:center}
+#toast.bad{background:var(--bad)}
+</style>
+</head>
+<body>
+
+<!-- تسجيل الدخول -->
+<section id="login" class="hide">
+  <form class="lcard" id="loginForm" autocomplete="on">
+    <div class="brand">VEODA</div>
+    <p>لوحة التحكم، للمالك فقط</p>
+    <label>الإيميل<input type="email" id="em" autocomplete="username" inputmode="email" required></label>
+    <label>الباسورد<input type="password" id="pw" autocomplete="current-password" required></label>
+    <div class="err" id="lerr"></div>
+    <button class="btn gold" id="lbtn" type="submit">دخول</button>
+  </form>
+</section>
+
+<!-- اللوحة -->
+<section id="app" class="hide">
+  <header>
+    <div class="brand">VEODA<small>لوحة التحكم</small></div>
+    <button class="btn line sm" id="logout" type="button">خروج</button>
+  </header>
+  <main>
+    <div class="stats">
+      <div class="stat"><b id="sAll">0</b><span>كل الموديلات</span></div>
+      <div class="stat"><b id="sOk">0</b><span>متاح</span></div>
+      <div class="stat"><b id="sNo">0</b><span>نفد</span></div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="note hide" id="emptyNote">لسه ما ضفتش أي موديل. الموقع بيعرض حاليًا موديلات تجريبية، وأول ما تضيف موديل واحد هتظهر موديلاتك إنت بس.</div>
+    <div class="list" id="list"></div>
+  </main>
+  <button class="btn gold fab" id="addBtn" type="button">+ إضافة موديل</button>
+</section>
+
+<!-- نموذج الإضافة والتعديل -->
+<div class="ov hide" id="ov">
+  <form class="sheet" id="form">
+    <h2 id="ftitle">موديل جديد</h2>
+    <div class="pick">
+      <div class="pv" id="pv">مفيش صورة</div>
+      <div style="display:flex;flex-direction:column;gap:8px;flex:1">
+        <label class="btn line sm" style="justify-content:center;align-items:center;cursor:pointer;flex-direction:row">اختار صورة<input type="file" id="file" accept="image/*" class="hide"></label>
+        <button type="button" class="btn line sm hide" id="rmImg">مسح الصورة</button>
+      </div>
+    </div>
+    <div class="row2">
+      <label>القسم
+        <select id="fcat"><option value="men">رجالي</option><option value="women">حريمي</option><option value="kids">أطفال</option></select>
+      </label>
+      <label>النوع
+        <select id="fkind"><option value="med">طبية</option><option value="sun">شمسية</option></select>
+      </label>
+    </div>
+    <div class="row2">
+      <label>اسم الموديل<input type="text" id="fname" placeholder="مثال: M-21" required></label>
+      <label>الشكل
+        <select id="fshape"><option>مستطيل</option><option>دائري</option><option>بيضاوي</option><option>حاد</option></select>
+      </label>
+    </div>
+    <div class="row2">
+      <label>السعر بالجنيه<input type="tel" id="fprice" inputmode="numeric" placeholder="مثال: 850"></label>
+      <label>المقاس<input type="text" id="fsizes" placeholder="مثال: 52-18-140"></label>
+    </div>
+    <label>وصف قصير<input type="text" id="ftag" placeholder="مثال: استدارة ناعمة للوجه"></label>
+    <label class="toggle"><span>متاح في المخزون</span><input type="checkbox" id="fstock" checked></label>
+    <div class="err" id="ferr"></div>
+    <div class="bar">
+      <button class="btn gold" id="fsave" type="submit">حفظ</button>
+      <button class="btn line" id="fcancel" type="button">إلغاء</button>
+    </div>
+  </form>
+</div>
+
+<div id="toast" class="hide"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+/* إعدادات Firebase بتاعة مشروع veoda */
+const firebaseConfig = {
+  apiKey: "AIzaSyBozLnSTfJsyY_Y4rSWjoVZ_V3Zae92Wkk",
+  authDomain: "veoda-265a2.firebaseapp.com",
+  projectId: "veoda-265a2",
+  storageBucket: "veoda-265a2.firebasestorage.app",
+  messagingSenderId: "272784473975",
+  appId: "1:272784473975:web:5e9e2d2a4793a12d4a2b72"
+};
+const OWNER_EMAIL = "midofouda196@gmail.com";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const $ = (id) => document.getElementById(id);
+const CATS = { men: "رجالي", women: "حريمي", kids: "أطفال" };
+const KINDS = { med: "طبية", sun: "شمسية" };
+const AR = "٠١٢٣٤٥٦٧٨٩";
+const toEn = (v) => String(v).replace(/[٠-٩]/g, (d) => AR.indexOf(d)).replace(/[,٬،\s]/g, "").trim();
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+let items = [];
+let filter = "all";
+let unsub = null;
+let editing = null;      // موديل بيتعدّل (أو null لو جديد)
+let imgData = "";        // الصورة الحالية في النموذج (data URL)
+
+function toast(msg, bad) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.className = bad ? "bad" : "";
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.add("hide"), 3200);
+}
+
+/* ---------- الدخول ---------- */
+const loginMsg = (code) => ({
+  "auth/invalid-credential": "الإيميل أو الباسورد غلط.",
+  "auth/invalid-email": "اكتب الإيميل بشكل صح.",
+  "auth/user-not-found": "الإيميل ده مش مسجّل.",
+  "auth/wrong-password": "الباسورد غلط.",
+  "auth/too-many-requests": "محاولات كتير. استنى شوية وجرّب تاني.",
+  "auth/network-request-failed": "مفيش إنترنت. اتأكد من الاتصال.",
+  "auth/invalid-api-key": "مفتاح الربط غلط في الصفحة. ابعت لي الإعدادات تاني.",
+  "auth/api-key-not-valid.-please-pass-a-valid-api-key.": "مفتاح الربط غلط في الصفحة. ابعت لي الإعدادات تاني."
+}[code] || ("حصل خطأ: " + code));
+
+$("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("lerr").textContent = "";
+  $("lbtn").disabled = true;
+  try {
+    await signInWithEmailAndPassword(auth, $("em").value.trim(), $("pw").value);
+  } catch (err) {
+    $("lerr").textContent = loginMsg(err.code || err.message);
+  } finally {
+    $("lbtn").disabled = false;
+  }
+});
+$("logout").addEventListener("click", () => signOut(auth));
+
+onAuthStateChanged(auth, (user) => {
+  if (user && String(user.email).toLowerCase() !== OWNER_EMAIL) {
+    signOut(auth);
+    $("lerr").textContent = "الحساب ده مش حساب المالك.";
+    return;
+  }
+  $("login").classList.toggle("hide", !!user);
+  $("app").classList.toggle("hide", !user);
+  if (unsub) { unsub(); unsub = null; }
+  if (user) {
+    unsub = onSnapshot(collection(db, "products"), (snap) => {
+      items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      render();
+    }, (err) => toast("مش قادر أقرأ الموديلات: " + (err.code || err.message), true));
+  } else {
+    items = [];
+  }
+});
+
+/* ---------- العرض ---------- */
+const byName = (a, b) => String(a.name).localeCompare(String(b.name), "en", { numeric: true });
+
+function render() {
+  $("sAll").textContent = items.length;
+  $("sOk").textContent = items.filter((x) => x.inStock !== false).length;
+  $("sNo").textContent = items.filter((x) => x.inStock === false).length;
+  $("emptyNote").classList.toggle("hide", items.length > 0);
+
+  const tabs = [["all", "الكل"], ["men", "رجالي"], ["women", "حريمي"], ["kids", "أطفال"]];
+  $("chips").innerHTML = tabs.map(([k, l]) => `<button type="button" class="chip${filter === k ? " on" : ""}" data-f="${k}">${l}</button>`).join("");
+
+  const shown = items.filter((x) => filter === "all" || x.cat === filter).sort(byName);
+  $("list").innerHTML = shown.length ? shown.map((x) => {
+    const inStock = x.inStock !== false;
+    const price = typeof x.price === "number" ? x.price + " ج" : "بدون سعر";
+    const meta = [CATS[x.cat] || "", KINDS[x.kind] || "", x.shape || "", x.sizes || ""].filter(Boolean).join(" · ");
+    return `<div class="item" data-id="${esc(x.id)}">
+      <div class="thumb">${x.img ? `<img src="${esc(x.img)}" alt="">` : "بدون صورة"}</div>
+      <div class="info">
+        <div class="top"><span>${esc(x.name)}</span><span>${esc(price)}</span></div>
+        <div class="m">${esc(meta)}</div>
+        ${x.tag ? `<div class="t">${esc(x.tag)}</div>` : ""}
+        <div class="acts">
+          <span class="badge ${inStock ? "ok" : "no"}">${inStock ? "متاح" : "نفد"}</span>
+          <button type="button" class="btn line sm" data-a="stock">${inStock ? "خلّصه" : "رجّعه متاح"}</button>
+          <button type="button" class="btn line sm" data-a="edit">تعديل</button>
+          <button type="button" class="btn line sm" data-a="del" style="color:var(--bad);border-color:var(--bad)">مسح</button>
+        </div>
+      </div>
+    </div>`;
+  }).join("") : `<div class="note">مفيش موديلات في القسم ده.</div>`;
+}
+
+$("chips").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-f]");
+  if (b) { filter = b.dataset.f; render(); }
+});
+
+$("list").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-a]");
+  if (!b) return;
+  const id = b.closest(".item").dataset.id;
+  const x = items.find((i) => i.id === id);
+  if (!x) return;
+  try {
+    if (b.dataset.a === "stock") {
+      await updateDoc(doc(db, "products", id), { inStock: x.inStock === false });
+      toast(x.inStock === false ? "الموديل رجع متاح" : "الموديل اتعلّم إنه نفد");
+    } else if (b.dataset.a === "edit") {
+      openForm(x);
+    } else if (b.dataset.a === "del") {
+      if (confirm("تمسح الموديل " + x.name + " نهائيًا؟")) {
+        await deleteDoc(doc(db, "products", id));
+        toast("اتمسح");
+      }
+    }
+  } catch (err) {
+    toast(permMsg(err), true);
+  }
+});
+
+const permMsg = (err) => (err && err.code === "permission-denied")
+  ? "مفيش صلاحية. اتأكد إنك داخل بإيميل المالك وإن القواعد اتنشرت."
+  : "حصل خطأ: " + ((err && (err.code || err.message)) || err);
+
+/* ---------- النموذج ---------- */
+function setPreview() {
+  $("pv").innerHTML = imgData ? `<img src="${esc(imgData)}" alt="">` : "مفيش صورة";
+  $("rmImg").classList.toggle("hide", !imgData);
+}
+
+function nextName(cat) {
+  const code = { men: "M", women: "W", kids: "K" }[cat];
+  let max = 0;
+  items.forEach((x) => {
+    const m = String(x.name || "").match(new RegExp("^" + code + "-(\\d+)$"));
+    if (m) max = Math.max(max, Number(m[1]));
+  });
+  return code + "-" + String(max + 1).padStart(2, "0");
+}
+
+function openForm(x) {
+  editing = x || null;
+  imgData = x && x.img ? x.img : "";
+  $("ftitle").textContent = x ? "تعديل " + x.name : "موديل جديد";
+  $("fcat").value = x ? (x.cat || "men") : (filter !== "all" ? filter : "men");
+  $("fkind").value = x ? (x.kind || "med") : "med";
+  $("fname").value = x ? x.name : nextName($("fcat").value);
+  $("fshape").value = x ? (x.shape || "مستطيل") : "مستطيل";
+  $("fprice").value = x && typeof x.price === "number" ? x.price : "";
+  $("fsizes").value = x ? (x.sizes || "") : "";
+  $("ftag").value = x ? (x.tag || "") : "";
+  $("fstock").checked = x ? x.inStock !== false : true;
+  $("file").value = "";
+  $("ferr").textContent = "";
+  setPreview();
+  $("ov").classList.remove("hide");
+}
+const closeForm = () => $("ov").classList.add("hide");
+
+$("addBtn").addEventListener("click", () => openForm(null));
+$("fcancel").addEventListener("click", closeForm);
+$("ov").addEventListener("click", (e) => { if (e.target === $("ov")) closeForm(); });
+$("fcat").addEventListener("change", () => { if (!editing) $("fname").value = nextName($("fcat").value); });
+$("rmImg").addEventListener("click", () => { imgData = ""; $("file").value = ""; setPreview(); });
+
+/* تصغير الصورة قبل الحفظ عشان الموقع يفضل سريع */
+async function compress(file) {
+  let src, w, h;
+  try {
+    src = await createImageBitmap(file);
+    w = src.width; h = src.height;
+  } catch (e) {
+    src = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); });
+    w = src.naturalWidth; h = src.naturalHeight;
+  }
+  const k = Math.min(1, 640 / Math.max(w, h));
+  const cv = document.createElement("canvas");
+  cv.width = Math.max(1, Math.round(w * k));
+  cv.height = Math.max(1, Math.round(h * k));
+  const cx = cv.getContext("2d");
+  cx.fillStyle = "#e8dfcf";
+  cx.fillRect(0, 0, cv.width, cv.height);
+  cx.drawImage(src, 0, 0, cv.width, cv.height);
+  let q = 0.72, out = cv.toDataURL("image/jpeg", q);
+  while (out.length > 90000 && q > 0.4) { q -= 0.08; out = cv.toDataURL("image/jpeg", q); }
+  return out;
+}
+
+$("file").addEventListener("change", async () => {
+  const f = $("file").files && $("file").files[0];
+  if (!f) return;
+  $("ferr").textContent = "";
+  try {
+    imgData = await compress(f);
+    setPreview();
+  } catch (e) {
+    $("ferr").textContent = "مقدرتش أقرأ الصورة دي. جرّب صورة تانية.";
+  }
+});
+
+$("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("ferr").textContent = "";
+  const name = $("fname").value.trim();
+  if (!name) { $("ferr").textContent = "اكتب اسم الموديل."; return; }
+  const pr = toEn($("fprice").value);
+  let price = null;
+  if (pr !== "") {
+    price = Number(pr);
+    if (!isFinite(price) || price < 0) { $("ferr").textContent = "اكتب السعر أرقام بس."; return; }
+  }
+  const data = {
+    name,
+    cat: $("fcat").value,
+    kind: $("fkind").value,
+    shape: $("fshape").value,
+    tag: $("ftag").value.trim(),
+    sizes: $("fsizes").value.trim(),
+    price,
+    inStock: $("fstock").checked,
+    img: imgData,
+    createdAt: editing && editing.createdAt ? editing.createdAt : Date.now()
+  };
+  const id = editing ? editing.id : "p" + Date.now().toString(36);
+  $("fsave").disabled = true;
+  try {
+    await setDoc(doc(db, "products", id), data);
+    closeForm();
+    toast("اتحفظ. الموقع هيظهّره بعد ثواني.");
+  } catch (err) {
+    $("ferr").textContent = permMsg(err);
+  } finally {
+    $("fsave").disabled = false;
+  }
+});
+</script>
+</body>
+</html>
